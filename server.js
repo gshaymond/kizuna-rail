@@ -1,7 +1,7 @@
 import express from 'express';
 import globalMiddleware from './src/middleware/global.js';
 import Path from 'path';
-import routes from './src/routes/router.js';
+import routes from './src/routes/index.js';
 import pkg from './package.json' with { type: 'json' };
 import { fileURLToPath } from 'url';
 import { initializeDatabase } from './src/models/db-in-file.js';
@@ -12,7 +12,7 @@ import { initializeDatabase } from './src/models/db-in-file.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = Path.dirname(__filename);
 const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || 'production';
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3002;
 const DATABASE_FILE = Path.join(__dirname, 'src/models/db-in-file.json');
 
 /**

@@ -1,5 +1,16 @@
-import { generateConfirmationCode } from '../includes/helpers.js';
+import { generateConfirmationCode, monthNumberToAbbreviation, yenToUsd } from '../includes/helpers.js';
 import { getDb as db } from './db-in-file.js';
+
+const formatOperatingMonths = (route) => {
+    if (!route) {
+        return null;
+    }
+
+    return {
+        ...route,
+        operatingMonths: route.operatingMonths.map(monthNumberToAbbreviation)
+    };
+};
 
 // ROUTE MODEL FUNCTIONS
 
@@ -139,6 +150,9 @@ export const getRouteWithSchedules = async (routeId) => {
 
 export const getCompleteRouteDetails = async (routeId) => {
     const route = await getRouteById(routeId);
+
+    console.log('routeId:', routeId);
+    
     if (!route) return null;
 
     const startStation = await getStationById(route.startStation);
@@ -146,7 +160,7 @@ export const getCompleteRouteDetails = async (routeId) => {
     const routeSchedules = await getSchedulesByRoute(routeId);
 
     return {
-        ...route,
+        ...formatOperatingMonths(route),
         startStationDetails: startStation,
         endStationDetails: endStation,
         schedules: routeSchedules
@@ -159,7 +173,7 @@ export const calculateTicketPrice = async (routeId, className) => {
 
     if (!route || !ticketClass) return null;
 
-    return route.distance * ticketClass.pricePerKm;
+    return yenToUsd(route.distance * ticketClass.pricePerKm);
 };
 
 export const getTicketOptionsForRoute = async (routeId) => {
@@ -169,7 +183,7 @@ export const getTicketOptionsForRoute = async (routeId) => {
     return db().ticketClasses.map(tc => ({
         class: tc.class,
         name: tc.name,
-        price: route.distance * tc.pricePerKm,
+        price: yenToUsd(route.distance * tc.pricePerKm),
         amenities: tc.amenities,
         description: tc.description
     }));

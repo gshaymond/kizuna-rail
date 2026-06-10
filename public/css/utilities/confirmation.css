@@ -406,14 +406,70 @@ article.confirmation-page {
 }
 
 @media print {
+    @page {
+        margin: 10mm;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    header,
+    footer,
+    nav,
+    .confirmation-actions,
+    .btn,
+    .success-icon {
+        display: none !important;
+    }
+
     article.confirmation-page {
-        .confirmation-actions {
-            display: none;
+        max-width: none;
+        margin: 0;
+
+        .confirmation-header,
+        .booking-details .detail-card,
+        .passenger-info-card,
+        .important-info,
+        .next-steps .step-item {
+            break-inside: avoid;
+            page-break-inside: avoid;
         }
 
         .confirmation-header {
-            background-color: white;
-            border: 2px solid var(--clr-primary);
+            padding: 0 0 var(--space-md);
+            margin-bottom: var(--space-md);
+            background: transparent !important;
+            border-radius: 0;
+            border-bottom: 2px solid #000;
+        }
+
+        .confirmation-content {
+            gap: var(--space-md);
+        }
+
+        .booking-details,
+        .passengers-info,
+        .next-steps,
+        .important-info {
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        .section-title {
+            padding-bottom: var(--space-xs);
+        }
+
+        .booking-reference .reference-number,
+        .passenger-value,
+        .detail-value,
+        .step-description,
+        .info-list li {
+            color: #000 !important;
         }
     }
 }

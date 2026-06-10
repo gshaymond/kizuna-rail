@@ -1,11 +1,14 @@
-import { createConfirmation, getScheduleById, getTicketOptionsForRoute } from '../models/model.js';
+import { createConfirmation, getScheduleById, getTicketOptionsForRoute } from '../../models/model.js';
 
 const bookingPage = async (req, res) => {
     const { scheduleId } = req.params;
 
     const schedule = await getScheduleById(scheduleId);
+    if (!schedule) {
+        return res.status(404).render('errors/404', { title: 'Page Not Found' });
+    }
 
-    const ticketOptions = await getTicketOptionsForRoute(schedule.routeId, scheduleId);
+    const ticketOptions = await getTicketOptionsForRoute(schedule.routeId);
 
     res.render('routes/book', {
         title: 'Book Trip',
